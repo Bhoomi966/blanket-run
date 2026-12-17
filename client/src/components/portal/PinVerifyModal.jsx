@@ -75,27 +75,27 @@ function PinVerifyDialogBody({ title, subtitle, demoPinHint, onClose, onConfirm 
       role="dialog"
       aria-modal="true"
       aria-labelledby="pin-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-md"
     >
-      <div className="w-full max-w-sm rounded-3xl border border-slate-700 bg-slate-900 p-5 shadow-2xl">
+      <div className="glass-panel-warm w-full max-w-sm rounded-3xl p-5">
         {/* Header */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/15 text-sky-300 ring-1 ring-sky-400/30">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-300/35 bg-amber-300/15 text-amber-200">
               <KeyRound className="h-5 w-5" />
             </span>
             <div>
-              <h3 id="pin-modal-title" className="text-lg font-bold text-white">
+              <h3 id="pin-modal-title" className="text-lg font-extrabold text-white">
                 {title || 'Verify 4-Digit Handoff PIN'}
               </h3>
-              {subtitle && <p className="text-xs text-slate-400">{subtitle}</p>}
+              {subtitle && <p className="text-xs text-slate-300">{subtitle}</p>}
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close PIN dialog"
-            className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-800 text-slate-300 transition hover:bg-slate-700 hover:text-white"
+            className="glass-btn flex h-10 w-10 items-center justify-center rounded-xl text-slate-200 transition hover:text-white"
           >
             <X className="h-5 w-5" />
           </button>
@@ -104,7 +104,7 @@ function PinVerifyDialogBody({ title, subtitle, demoPinHint, onClose, onConfirm 
         {/* Mock-only Demo PIN Hint */}
         {IS_MOCK_MODE && demoPinHint && (
           <div className="mt-3 flex items-center justify-center">
-            <span className="rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-300 ring-1 ring-amber-400/30">
+            <span className="rounded-full border border-amber-300/35 bg-amber-300/15 px-3 py-1 text-xs font-bold text-amber-200">
               Demo PIN: {demoPinHint}
             </span>
           </div>
@@ -120,12 +120,12 @@ function PinVerifyDialogBody({ title, subtitle, demoPinHint, onClose, onConfirm 
             return (
               <div
                 key={idx}
-                className={`flex h-16 items-center justify-center rounded-2xl border-2 text-2xl font-extrabold tabular-nums transition ${
+                className={`flex h-16 items-center justify-center rounded-2xl border-2 font-mono text-2xl font-extrabold tabular-nums transition ${
                   error
-                    ? 'border-rose-500 bg-rose-500/10 text-rose-200'
+                    ? 'border-rose-400 bg-rose-500/20 text-rose-100'
                     : filled
-                    ? 'border-sky-400 bg-slate-950 text-white'
-                    : 'border-slate-700 bg-slate-950/70 text-slate-600'
+                    ? 'border-amber-300 bg-amber-300/15 text-white shadow-[0_0_20px_rgba(251,191,36,0.22)]'
+                    : 'border-white/15 bg-white/5 text-slate-500'
                 }`}
               >
                 {pin[idx] || '•'}
@@ -138,7 +138,7 @@ function PinVerifyDialogBody({ title, subtitle, demoPinHint, onClose, onConfirm 
         {error && (
           <p
             role="alert"
-            className="mt-3 rounded-xl border border-rose-500/40 bg-rose-500/15 px-3 py-2 text-center text-xs font-semibold text-rose-200"
+            className="mt-3 rounded-xl border border-rose-400/45 bg-rose-500/20 px-3 py-2 text-center text-xs font-semibold text-rose-100"
           >
             {error}
           </p>
@@ -151,7 +151,7 @@ function PinVerifyDialogBody({ title, subtitle, demoPinHint, onClose, onConfirm 
               key={digit}
               type="button"
               onClick={() => handleDigit(digit)}
-              className="min-h-[58px] rounded-2xl bg-slate-800 text-xl font-bold text-white ring-1 ring-slate-700 transition active:scale-95 hover:bg-slate-700"
+              className="glass-btn min-h-[58px] rounded-2xl font-mono text-xl font-bold text-white transition active:scale-95"
             >
               {digit}
             </button>
@@ -159,14 +159,14 @@ function PinVerifyDialogBody({ title, subtitle, demoPinHint, onClose, onConfirm 
           <button
             type="button"
             onClick={handleClear}
-            className="min-h-[58px] rounded-2xl bg-slate-800/80 text-sm font-bold text-slate-300 ring-1 ring-slate-700 transition active:scale-95 hover:bg-slate-700 hover:text-white"
+            className="glass-btn min-h-[58px] rounded-2xl text-sm font-bold text-slate-300 transition active:scale-95 hover:text-white"
           >
             Clear
           </button>
           <button
             type="button"
             onClick={() => handleDigit('0')}
-            className="min-h-[58px] rounded-2xl bg-slate-800 text-xl font-bold text-white ring-1 ring-slate-700 transition active:scale-95 hover:bg-slate-700"
+            className="glass-btn min-h-[58px] rounded-2xl font-mono text-xl font-bold text-white transition active:scale-95"
           >
             0
           </button>
@@ -174,7 +174,7 @@ function PinVerifyDialogBody({ title, subtitle, demoPinHint, onClose, onConfirm 
             type="button"
             onClick={handleBackspace}
             aria-label="Backspace"
-            className="flex min-h-[58px] items-center justify-center rounded-2xl bg-slate-800/80 text-slate-300 ring-1 ring-slate-700 transition active:scale-95 hover:bg-slate-700 hover:text-white"
+            className="glass-btn flex min-h-[58px] items-center justify-center rounded-2xl text-slate-200 transition active:scale-95 hover:text-white"
           >
             <Delete className="h-6 w-6" />
           </button>
@@ -185,7 +185,7 @@ function PinVerifyDialogBody({ title, subtitle, demoPinHint, onClose, onConfirm 
           type="button"
           onClick={() => handleSubmit(pin)}
           disabled={pin.length !== 4 || submitting}
-          className="mt-4 flex min-h-[58px] w-full items-center justify-center gap-2 rounded-2xl bg-sky-400 text-base font-extrabold text-slate-950 transition active:scale-[0.99] hover:bg-sky-300 disabled:cursor-not-allowed disabled:opacity-40"
+          className="mt-4 flex min-h-[58px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-300 to-amber-400 text-base font-extrabold text-slate-950 shadow-[0_0_24px_rgba(251,191,36,0.35)] transition active:scale-[0.99] hover:from-amber-200 hover:to-amber-300 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <ShieldCheck className="h-5 w-5" />
           <span>{submitting ? 'Verifying…' : 'Confirm Handoff PIN'}</span>
