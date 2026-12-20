@@ -7,6 +7,7 @@ import {
   verifyPickup,
   verifyDropoff,
 } from '../services/volunteerService'
+import VolunteerAssistant from '../components/VolunteerAssistant'
 
 // Convert AWS bundle data into the format used by the dashboard
 function formatBundle(bundle) {
@@ -751,6 +752,16 @@ sessionStorage.setItem(
           </footer>
         </div>
       </main>
+      <VolunteerAssistant
+        bundles={bundles}
+        vehicle={vehicle}
+        shelters={shelters}
+        selectedShelter={selectedShelter}
+        claimedBundle={claimedBundle}
+        claimInfo={claimInfo}
+        deliveryStatus={deliveryStatus}
+        remainingTime={remainingTime}
+      />
     </div>
   )
 }
