@@ -154,14 +154,42 @@ async function doMockLogin({ email, password, role }) {
   let found = users.find((u) => u.email === email);
 
   if (!found) {
-    throw new Error('No account found with this email. Please sign up first.');
-  }
-  if (found.password && found.password !== password) {
-    throw new Error('Incorrect password. Please try again.');
-  }
-
-  if (found.role !== role) {
-    found = { ...found, role };
+    // Automatically create a demo user profile on this device if not found in local browser storage
+    const emailPrefix = email.split('@')[0] || 'user';
+    found = {
+      id: `demo-${Date.now()}`,
+      email,
+      password,
+      name: emailPrefix,
+      role,
+      createdAt: new Date().toISOString(),
+      ...(role === 'shelter'
+        ? { shelterId: 'shelter-a', shelterName: 'Downtown Haven Shelter', shelterCapacity: 50, shelterAddress: '123 Main St' }
+        : {}),
+      ...(role === 'volunteer'
+        ? { vehicleType: 'bike', vehicleNumber: 'BK-100' }
+        : {}),
+      ...(role === 'donor'
+        ? { hubId: slugifyId('donor', emailPrefix), hubName: emailPrefix, sourceType: 'DONOR' }
+        : {}),
+      ...(role === 'hub'
+        ? { hubId: 'hub-1', hubName: 'Central Metro Hub', hubLocation: 'Central Station' }
+        : {}),
+    };
+    users.push(found);
+    saveMockUsers(users);
+  } else {
+    if (found.password && found.password !== password) {
+      throw new Error('Incorrect password. Please try again.');
+    }
+    if (found.role !== role) {
+      found = { ...found, role };
+      const index = users.findIndex((u) => u.email === email);
+      if (index !== -1) {
+        users[index] = found;
+        saveMockUsers(users);
+      }
+    }
   }
 
   return {
